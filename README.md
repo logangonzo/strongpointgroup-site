@@ -4,7 +4,8 @@ Static site for Strongpoint Group. No build step: the host serves this folder as
 
 ## Before this goes public
 - Replace `[Photo of Logan]` in the About section with a real photo.
-- Replace `[EMAIL ADDRESS]` in the footer.
+- Add a business email address to the footer.
+- Preview mode is on: `index.html` carries a `noindex` tag and `robots.txt` blocks search engines. Remove both at launch.
 - Connect the form: set the `action` on `<form id="call-form">` in `index.html` to the address your form service gives you. Until then the form shows "This form is not connected yet." and sends nothing.
 
 ## Files
