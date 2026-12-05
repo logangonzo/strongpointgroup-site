@@ -22,6 +22,28 @@ html{scroll-behavior:smooth}
 body{margin:0;background:#000000}
 a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid #f2622e;outline-offset:3px}
 @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+/* sp-anim:start */
+@media (prefers-reduced-motion: no-preference) {
+.sp-anim .sp-a{animation-duration:.5s;animation-timing-function:cubic-bezier(.2,.7,.2,1);animation-fill-mode:both;animation-delay:var(--d,0s);animation-play-state:paused}
+.sp-anim.sp-play .sp-a{animation-play-state:running}
+.sp-anim .sp-fade{animation-name:sp-fade}
+.sp-anim .sp-slow{animation-duration:.8s}
+.sp-anim .sp-ring{animation-name:sp-ring}
+.sp-anim .sp-key{animation-name:sp-key;animation-duration:.7s}
+.sp-anim .sp-pop{animation-name:sp-pop;transform-box:fill-box;transform-origin:center}
+.sp-anim .sp-fwd,.sp-anim .sp-rev{stroke-dasharray:1 1}
+.sp-anim .sp-fwd{animation-name:sp-fwd;animation-duration:.6s;animation-timing-function:ease-in-out}
+.sp-anim .sp-rev{animation-name:sp-rev;animation-timing-function:ease-in-out}
+.sp-anim.sp-play .sp-breathe{animation:sp-breathe 5s ease-in-out 4.9s infinite}
+}
+@keyframes sp-fade{from{opacity:0}}
+@keyframes sp-ring{from{opacity:.2}}
+@keyframes sp-key{from{opacity:.28}}
+@keyframes sp-pop{from{opacity:0;transform:scale(.2)}}
+@keyframes sp-fwd{from{stroke-dashoffset:1;opacity:0}3%{opacity:1}to{stroke-dashoffset:0}}
+@keyframes sp-rev{from{stroke-dashoffset:-1;opacity:0}3%{opacity:1}to{stroke-dashoffset:0}}
+@keyframes sp-breathe{50%{opacity:.55}}
+/* sp-anim:end */
 </style>
 </head>
 <body>

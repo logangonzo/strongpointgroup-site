@@ -22,6 +22,28 @@ html{scroll-behavior:smooth}
 body{margin:0;background:#000000}
 a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid #f2622e;outline-offset:3px}
 @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+/* sp-anim:start */
+@media (prefers-reduced-motion: no-preference) {
+.sp-anim .sp-a{animation-duration:.5s;animation-timing-function:cubic-bezier(.2,.7,.2,1);animation-fill-mode:both;animation-delay:var(--d,0s);animation-play-state:paused}
+.sp-anim.sp-play .sp-a{animation-play-state:running}
+.sp-anim .sp-fade{animation-name:sp-fade}
+.sp-anim .sp-slow{animation-duration:.8s}
+.sp-anim .sp-ring{animation-name:sp-ring}
+.sp-anim .sp-key{animation-name:sp-key;animation-duration:.7s}
+.sp-anim .sp-pop{animation-name:sp-pop;transform-box:fill-box;transform-origin:center}
+.sp-anim .sp-fwd,.sp-anim .sp-rev{stroke-dasharray:1 1}
+.sp-anim .sp-fwd{animation-name:sp-fwd;animation-duration:.6s;animation-timing-function:ease-in-out}
+.sp-anim .sp-rev{animation-name:sp-rev;animation-timing-function:ease-in-out}
+.sp-anim.sp-play .sp-breathe{animation:sp-breathe 5s ease-in-out 4.9s infinite}
+}
+@keyframes sp-fade{from{opacity:0}}
+@keyframes sp-ring{from{opacity:.2}}
+@keyframes sp-key{from{opacity:.28}}
+@keyframes sp-pop{from{opacity:0;transform:scale(.2)}}
+@keyframes sp-fwd{from{stroke-dashoffset:1;opacity:0}3%{opacity:1}to{stroke-dashoffset:0}}
+@keyframes sp-rev{from{stroke-dashoffset:-1;opacity:0}3%{opacity:1}to{stroke-dashoffset:0}}
+@keyframes sp-breathe{50%{opacity:.55}}
+/* sp-anim:end */
 </style>
 </head>
 <body>
@@ -56,7 +78,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
 </div>
 </section>
 
-<section aria-label="What a Strongpoint plan covers" style="position: relative; overflow: hidden; aspect-ratio: 1200 / 1300; background: radial-gradient(62% 36% at 50% 100%, color-mix(in srgb, #f2622e 88%, transparent) 0%, color-mix(in srgb, #f2622e 38%, transparent) 46%, rgba(0, 0, 0, 0) 100%), radial-gradient(78% 30% at 50% 27%, rgba(98, 108, 196, 0.55) 0%, rgba(74, 62, 130, 0.28) 50%, rgba(0, 0, 0, 0) 100%), #000000">
+<section class="sp-art" aria-label="What a Strongpoint plan covers" style="position: relative; overflow: hidden; aspect-ratio: 1200 / 1300; background: radial-gradient(62% 36% at 50% 100%, color-mix(in srgb, #f2622e 88%, transparent) 0%, color-mix(in srgb, #f2622e 38%, transparent) 46%, rgba(0, 0, 0, 0) 100%), radial-gradient(78% 30% at 50% 27%, rgba(98, 108, 196, 0.55) 0%, rgba(74, 62, 130, 0.28) 50%, rgba(0, 0, 0, 0) 100%), #000000">
+<div class="sp-trigger" aria-hidden="true" style="position: absolute; left: 0; top: 40%; width: 1px; height: 1px"></div>
 <svg aria-hidden="true" viewBox="0 0 1200 1300" preserveAspectRatio="xMidYMid meet" style="position: absolute; inset: 0; width: 100%; height: 100%">
 <defs>
 <filter id="sp-glow" x="-200%" y="-200%" width="500%" height="500%"><feGaussianBlur stdDeviation="9"></feGaussianBlur></filter>
@@ -65,52 +88,61 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
 <mask id="sp-homes-mask"><rect x="210" y="1010" width="780" height="240" fill="url(#sp-fade)"></rect></mask>
 </defs>
 
-<g fill="none" stroke="#ffffff" stroke-opacity="0.72" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
-<path d="M600 130 V500"></path>
-<path d="M600 740 V1010"></path>
-<path d="M330 406 V560 Q330 580 350 580 H480"></path>
-<path d="M870 356 V520 Q870 540 850 540 H720"></path>
-<path d="M266 660 H480"></path>
-<path d="M934 640 H720"></path>
-<path d="M360 904 V790 Q360 770 380 770 H520 Q540 770 540 755 V740"></path>
-<path d="M850 924 V820 Q850 800 830 800 H680 Q660 800 660 780 V740"></path>
-</g>
-
-<g transform="translate(465 485) scale(30)" fill="none" stroke="#ffffff" stroke-width="0.07" stroke-linecap="square" stroke-linejoin="miter">
+<g class="sp-a sp-key" style="--d: 0.35s" transform="translate(465 485) scale(30)" fill="none" stroke="#ffffff" stroke-width="0.07" stroke-linecap="square" stroke-linejoin="miter">
 <path d="M0.5 9 V0.5 H8.5 V8.5 H2.5 V2.5 H6.5 V6.5 H4"></path>
 </g>
-<rect x="573" y="593" width="54" height="54" fill="#f2622e" filter="url(#sp-glow)" opacity="0.9"></rect>
-<rect x="585" y="605" width="30" height="30" fill="#f2622e"></rect>
+<g class="sp-breathe"><rect class="sp-a sp-fade" style="--d: 0s" x="573" y="593" width="54" height="54" fill="#f2622e" filter="url(#sp-glow)" opacity="0.9"></rect></g>
+<rect class="sp-a sp-pop" style="--d: 0s" x="585" y="605" width="30" height="30" fill="#f2622e"></rect>
 
-<g fill="none" stroke="#ffffff" stroke-width="1.4">
-<circle cx="600" cy="118" r="12" stroke-opacity="0.8"></circle>
-<circle cx="330" cy="380" r="26" stroke-opacity="0.85"></circle><circle cx="330" cy="380" r="37" stroke-opacity="0.4" stroke-dasharray="58 30"></circle>
-<circle cx="870" cy="330" r="26" stroke-opacity="0.85"></circle><circle cx="870" cy="330" r="37" stroke-opacity="0.4" stroke-dasharray="40 24"></circle>
-<circle cx="240" cy="660" r="26" stroke-opacity="0.85"></circle><circle cx="240" cy="660" r="37" stroke-opacity="0.4" stroke-dasharray="70 36"></circle>
-<circle cx="960" cy="640" r="26" stroke-opacity="0.85"></circle><circle cx="960" cy="640" r="37" stroke-opacity="0.4" stroke-dasharray="48 28"></circle>
-<circle cx="360" cy="930" r="26" stroke-opacity="0.85"></circle><circle cx="360" cy="930" r="37" stroke-opacity="0.4" stroke-dasharray="62 34"></circle>
-<circle cx="850" cy="950" r="26" stroke-opacity="0.85"></circle><circle cx="850" cy="950" r="37" stroke-opacity="0.4" stroke-dasharray="44 26"></circle>
-</g>
-<g fill="#f2622e">
-<g filter="url(#sp-glow)" opacity="0.85"><circle cx="330" cy="380" r="14"></circle><circle cx="870" cy="330" r="14"></circle><circle cx="240" cy="660" r="14"></circle><circle cx="960" cy="640" r="14"></circle><circle cx="360" cy="930" r="14"></circle><circle cx="850" cy="950" r="14"></circle></g>
-<circle cx="330" cy="380" r="8"></circle><circle cx="870" cy="330" r="8"></circle><circle cx="240" cy="660" r="8"></circle><circle cx="960" cy="640" r="8"></circle><circle cx="360" cy="930" r="8"></circle><circle cx="850" cy="950" r="8"></circle>
-<circle cx="600" cy="118" r="4"></circle>
-</g>
+<path class="sp-a sp-rev" style="--d: 0.70s" d="M600 130 V500" fill="none" stroke="#ffffff" stroke-opacity="0.72" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" pathLength="1"></path>
+<circle class="sp-a sp-ring" style="--d: 1.15s" cx="600" cy="118" r="12" fill="none" stroke="#ffffff" stroke-width="1.4" stroke-opacity="0.8"></circle>
+<circle class="sp-a sp-pop" style="--d: 1.15s" cx="600" cy="118" r="4" fill="#f2622e"></circle>
+<path class="sp-a sp-rev" style="--d: 1.00s" d="M330 406 V560 Q330 580 350 580 H480" fill="none" stroke="#ffffff" stroke-opacity="0.72" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" pathLength="1"></path>
+<circle class="sp-a sp-ring" style="--d: 1.45s" cx="330" cy="380" r="26" fill="none" stroke="#ffffff" stroke-width="1.4" stroke-opacity="0.85"></circle>
+<circle class="sp-a sp-fade" style="--d: 1.55s" cx="330" cy="380" r="37" fill="none" stroke="#ffffff" stroke-width="1.4" stroke-opacity="0.4" stroke-dasharray="58 30"></circle>
+<circle class="sp-a sp-fade" style="--d: 1.45s" cx="330" cy="380" r="14" fill="#f2622e" filter="url(#sp-glow)" opacity="0.85"></circle>
+<circle class="sp-a sp-pop" style="--d: 1.45s" cx="330" cy="380" r="8" fill="#f2622e"></circle>
+<path class="sp-a sp-rev" style="--d: 1.32s" d="M870 356 V520 Q870 540 850 540 H720" fill="none" stroke="#ffffff" stroke-opacity="0.72" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" pathLength="1"></path>
+<circle class="sp-a sp-ring" style="--d: 1.77s" cx="870" cy="330" r="26" fill="none" stroke="#ffffff" stroke-width="1.4" stroke-opacity="0.85"></circle>
+<circle class="sp-a sp-fade" style="--d: 1.87s" cx="870" cy="330" r="37" fill="none" stroke="#ffffff" stroke-width="1.4" stroke-opacity="0.4" stroke-dasharray="40 24"></circle>
+<circle class="sp-a sp-fade" style="--d: 1.77s" cx="870" cy="330" r="14" fill="#f2622e" filter="url(#sp-glow)" opacity="0.85"></circle>
+<circle class="sp-a sp-pop" style="--d: 1.77s" cx="870" cy="330" r="8" fill="#f2622e"></circle>
+<path class="sp-a sp-rev" style="--d: 1.64s" d="M266 660 H480" fill="none" stroke="#ffffff" stroke-opacity="0.72" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" pathLength="1"></path>
+<circle class="sp-a sp-ring" style="--d: 2.09s" cx="240" cy="660" r="26" fill="none" stroke="#ffffff" stroke-width="1.4" stroke-opacity="0.85"></circle>
+<circle class="sp-a sp-fade" style="--d: 2.19s" cx="240" cy="660" r="37" fill="none" stroke="#ffffff" stroke-width="1.4" stroke-opacity="0.4" stroke-dasharray="70 36"></circle>
+<circle class="sp-a sp-fade" style="--d: 2.09s" cx="240" cy="660" r="14" fill="#f2622e" filter="url(#sp-glow)" opacity="0.85"></circle>
+<circle class="sp-a sp-pop" style="--d: 2.09s" cx="240" cy="660" r="8" fill="#f2622e"></circle>
+<path class="sp-a sp-rev" style="--d: 1.96s" d="M934 640 H720" fill="none" stroke="#ffffff" stroke-opacity="0.72" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" pathLength="1"></path>
+<circle class="sp-a sp-ring" style="--d: 2.41s" cx="960" cy="640" r="26" fill="none" stroke="#ffffff" stroke-width="1.4" stroke-opacity="0.85"></circle>
+<circle class="sp-a sp-fade" style="--d: 2.51s" cx="960" cy="640" r="37" fill="none" stroke="#ffffff" stroke-width="1.4" stroke-opacity="0.4" stroke-dasharray="48 28"></circle>
+<circle class="sp-a sp-fade" style="--d: 2.41s" cx="960" cy="640" r="14" fill="#f2622e" filter="url(#sp-glow)" opacity="0.85"></circle>
+<circle class="sp-a sp-pop" style="--d: 2.41s" cx="960" cy="640" r="8" fill="#f2622e"></circle>
+<path class="sp-a sp-rev" style="--d: 2.28s" d="M360 904 V790 Q360 770 380 770 H520 Q540 770 540 755 V740" fill="none" stroke="#ffffff" stroke-opacity="0.72" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" pathLength="1"></path>
+<circle class="sp-a sp-ring" style="--d: 2.73s" cx="360" cy="930" r="26" fill="none" stroke="#ffffff" stroke-width="1.4" stroke-opacity="0.85"></circle>
+<circle class="sp-a sp-fade" style="--d: 2.83s" cx="360" cy="930" r="37" fill="none" stroke="#ffffff" stroke-width="1.4" stroke-opacity="0.4" stroke-dasharray="62 34"></circle>
+<circle class="sp-a sp-fade" style="--d: 2.73s" cx="360" cy="930" r="14" fill="#f2622e" filter="url(#sp-glow)" opacity="0.85"></circle>
+<circle class="sp-a sp-pop" style="--d: 2.73s" cx="360" cy="930" r="8" fill="#f2622e"></circle>
+<path class="sp-a sp-rev" style="--d: 2.60s" d="M850 924 V820 Q850 800 830 800 H680 Q660 800 660 780 V740" fill="none" stroke="#ffffff" stroke-opacity="0.72" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" pathLength="1"></path>
+<circle class="sp-a sp-ring" style="--d: 3.05s" cx="850" cy="950" r="26" fill="none" stroke="#ffffff" stroke-width="1.4" stroke-opacity="0.85"></circle>
+<circle class="sp-a sp-fade" style="--d: 3.15s" cx="850" cy="950" r="37" fill="none" stroke="#ffffff" stroke-width="1.4" stroke-opacity="0.4" stroke-dasharray="44 26"></circle>
+<circle class="sp-a sp-fade" style="--d: 3.05s" cx="850" cy="950" r="14" fill="#f2622e" filter="url(#sp-glow)" opacity="0.85"></circle>
+<circle class="sp-a sp-pop" style="--d: 3.05s" cx="850" cy="950" r="8" fill="#f2622e"></circle>
 
 <rect x="210" y="1010" width="780" height="240" fill="url(#sp-homes)" mask="url(#sp-homes-mask)"></rect>
-<path d="M580 1036 L600 1020 L620 1036 V1062 H580 Z" fill="#ffffff" filter="url(#sp-glow)" opacity="0.8"></path>
-<path d="M580 1036 L600 1020 L620 1036 V1062 H580 Z" fill="#ffffff"></path>
-<rect x="594" y="1042" width="12" height="20" fill="#f2622e"></rect>
+<path class="sp-a sp-fwd" style="--d: 3.07s" d="M600 740 V1010" fill="none" stroke="#ffffff" stroke-opacity="0.72" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" pathLength="1"></path>
+<path class="sp-a sp-fade" style="--d: 3.67s" d="M580 1036 L600 1020 L620 1036 V1062 H580 Z" fill="#ffffff" filter="url(#sp-glow)" opacity="0.8"></path>
+<path class="sp-a sp-fade" style="--d: 3.67s" d="M580 1036 L600 1020 L620 1036 V1062 H580 Z" fill="#ffffff"></path>
+<rect class="sp-a sp-fade" style="--d: 3.77s" x="594" y="1042" width="12" height="20" fill="#f2622e"></rect>
 </svg>
 
-<div style="position: absolute; left: 50%; top: 4.6%; transform: translate(-50%, -50%); white-space: nowrap; font-size: clamp(9px, 1.25cqw, 16px); letter-spacing: 0.22em; text-transform: uppercase">What your plan covers</div>
-<div style="position: absolute; left: 27.5%; top: 24.6%; transform: translate(-50%, -50%); white-space: nowrap; font-size: clamp(9px, 1.25cqw, 16px); letter-spacing: 0.22em; text-transform: uppercase">Water</div>
-<div style="position: absolute; left: 72.5%; top: 20.8%; transform: translate(-50%, -50%); white-space: nowrap; font-size: clamp(9px, 1.25cqw, 16px); letter-spacing: 0.22em; text-transform: uppercase">Power</div>
-<div style="position: absolute; left: 20%; top: 46.2%; transform: translate(-50%, -50%); white-space: nowrap; font-size: clamp(9px, 1.25cqw, 16px); letter-spacing: 0.22em; text-transform: uppercase">Heat</div>
-<div style="position: absolute; left: 80%; top: 44.6%; transform: translate(-50%, -50%); white-space: nowrap; font-size: clamp(9px, 1.25cqw, 16px); letter-spacing: 0.22em; text-transform: uppercase">Comms</div>
-<div style="position: absolute; left: 30%; top: 75.8%; transform: translate(-50%, -50%); white-space: nowrap; font-size: clamp(9px, 1.25cqw, 16px); letter-spacing: 0.22em; text-transform: uppercase">Medical</div>
-<div style="position: absolute; left: 70.8%; top: 77.4%; transform: translate(-50%, -50%); white-space: nowrap; font-size: clamp(9px, 1.25cqw, 16px); letter-spacing: 0.22em; text-transform: uppercase">Rally point</div>
-<div style="position: absolute; left: 50%; top: 97.2%; transform: translate(-50%, -50%); white-space: nowrap; font-size: clamp(9px, 1.25cqw, 16px); letter-spacing: 0.22em; text-transform: uppercase">One house on the street is ready</div>
+<div style="position: absolute; transform: translate(-50%, -50%); white-space: nowrap; font-size: clamp(9px, 1.25cqw, 16px); letter-spacing: 0.22em; text-transform: uppercase; left: 50%; top: 4.6%">What your plan covers</div>
+<div class="sp-a sp-fade" style="position: absolute; transform: translate(-50%, -50%); white-space: nowrap; font-size: clamp(9px, 1.25cqw, 16px); letter-spacing: 0.22em; text-transform: uppercase; left: 27.5%; top: 24.6%; --d: 1.55s">Water</div>
+<div class="sp-a sp-fade" style="position: absolute; transform: translate(-50%, -50%); white-space: nowrap; font-size: clamp(9px, 1.25cqw, 16px); letter-spacing: 0.22em; text-transform: uppercase; left: 72.5%; top: 20.8%; --d: 1.87s">Power</div>
+<div class="sp-a sp-fade" style="position: absolute; transform: translate(-50%, -50%); white-space: nowrap; font-size: clamp(9px, 1.25cqw, 16px); letter-spacing: 0.22em; text-transform: uppercase; left: 20%; top: 46.2%; --d: 2.19s">Heat</div>
+<div class="sp-a sp-fade" style="position: absolute; transform: translate(-50%, -50%); white-space: nowrap; font-size: clamp(9px, 1.25cqw, 16px); letter-spacing: 0.22em; text-transform: uppercase; left: 80%; top: 44.6%; --d: 2.51s">Comms</div>
+<div class="sp-a sp-fade" style="position: absolute; transform: translate(-50%, -50%); white-space: nowrap; font-size: clamp(9px, 1.25cqw, 16px); letter-spacing: 0.22em; text-transform: uppercase; left: 30%; top: 75.8%; --d: 2.83s">Medical</div>
+<div class="sp-a sp-fade" style="position: absolute; transform: translate(-50%, -50%); white-space: nowrap; font-size: clamp(9px, 1.25cqw, 16px); letter-spacing: 0.22em; text-transform: uppercase; left: 70.8%; top: 77.4%; --d: 3.15s">Rally point</div>
+<div class="sp-a sp-fade sp-slow" style="position: absolute; transform: translate(-50%, -50%); white-space: nowrap; font-size: clamp(9px, 1.25cqw, 16px); letter-spacing: 0.22em; text-transform: uppercase; left: 50%; top: 97.2%; --d: 4.12s">One house on the street is ready</div>
 </section>
 
 <section id="consult" style="background: linear-gradient(to bottom, color-mix(in srgb, #f2622e 70%, #000000) 0%, #1c0a05 55%, #000000 100%); padding: clamp(28px, 4cqw, 56px) clamp(20px, 5cqw, 64px) clamp(56px, 7cqw, 96px)">
@@ -323,17 +355,35 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
 
 </div>
 <script>
-// The form sends nothing until its action is set to a form-service address.
+// A form sends nothing until its action is set to a form-service address.
 (function () {
-  var form = document.getElementById('call-form');
-  var note = document.getElementById('form-note');
-  if (!form) return;
-  form.addEventListener('submit', function (e) {
-    if (!form.getAttribute('action')) {
-      e.preventDefault();
-      note.textContent = 'This form is not connected yet.';
-    }
+  [['call-form', 'form-note'], ['brief-form', 'brief-note']].forEach(function (pair) {
+    var form = document.getElementById(pair[0]);
+    var note = document.getElementById(pair[1]);
+    if (!form) return;
+    form.addEventListener('submit', function (e) {
+      if (!form.getAttribute('action')) {
+        e.preventDefault();
+        if (note) note.textContent = 'This form is not connected yet.';
+      }
+    });
   });
+})();
+</script>
+<script>
+// Plays the plan diagram once, when its center scrolls into view. Without this script the diagram shows fully lit.
+(function () {
+  var art = document.querySelector('.sp-art');
+  if (!art) return;
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  art.classList.add('sp-anim');
+  var play = function () { art.classList.add('sp-play'); };
+  var mark = art.querySelector('.sp-trigger');
+  if (!('IntersectionObserver' in window) || !mark) { play(); return; }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) { if (en.isIntersecting) { play(); io.disconnect(); } });
+  }, { rootMargin: '0px 0px -12% 0px' });
+  io.observe(mark);
 })();
 </script>
 </body>
