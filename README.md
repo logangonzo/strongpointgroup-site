@@ -9,6 +9,8 @@ Static site for Strongpoint Group. No build step: the host serves this folder as
 - Connect the form: set the `action` on `<form id="call-form">` in `index.html` to the address your form service gives you. Until then the form shows "This form is not connected yet." and sends nothing.
 
 ## Files
-- `index.html`: the whole page.
+- `index.html`: the home page.
+- `field-notes.html`: six short, sourced articles.
+- `strongpoint-watch-sample-78722.pdf`: the sample monthly briefing.
 - `fonts/`: Unbounded and Space Grotesk (SIL Open Font License), served from this site.
 - `favicon.svg`, `robots.txt`.
