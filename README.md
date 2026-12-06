@@ -12,5 +12,7 @@ Static site for Strongpoint Group. No build step: the host serves this folder as
 - `index.html`: the home page.
 - `field-notes.html`: six short, sourced articles.
 - `strongpoint-watch-sample-78722.pdf`: the sample monthly briefing.
-- `fonts/`: Unbounded and Space Grotesk (SIL Open Font License), served from this site.
+- `chest.html`: the Strongpoint Chest drawing. Hover or tap an item to read what it is for.
+- `strongpoint-chest.pdf`: the printable version of the chest drawing.
+- `fonts/`: Unbounded, Space Grotesk and Comic Relief (SIL Open Font License), served from this site.
 - `favicon.svg`, `robots.txt`.
