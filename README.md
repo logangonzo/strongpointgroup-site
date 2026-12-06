@@ -16,4 +16,5 @@ Static site for Strongpoint Group. No build step: the host serves this folder as
 - `chest.html`: the Strongpoint Chest drawing. Hover or tap an item to read what it is for.
 - `strongpoint-chest.pdf`: the printable version of the chest drawing.
 - `fonts/`: Unbounded, Space Grotesk and Comic Relief (SIL Open Font License), served from this site.
+- `strongpoint-share.jpg`: the picture shown when the link is texted or shared. `apple-touch-icon.png`: the home-screen icon.
 - `favicon.svg`, `robots.txt`.
