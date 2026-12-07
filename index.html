@@ -349,9 +349,11 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
 <div style="display: flex; flex-direction: column; gap: 6px"><label for="f-email">Email <span style="color: #b9b9b9; font-size: 13px">(required)</span></label><input id="f-email" name="email" required type="email" autocomplete="email" style="box-sizing: border-box; width: 100%; min-height: 46px; padding: 8px 12px; font: inherit; color: #ffffff; background: transparent; border: 1px solid #ffffff; border-radius: 0"></div>
 <div style="display: flex; flex-direction: column; gap: 6px"><label for="f-phone">Phone</label><input id="f-phone" name="phone" type="tel" autocomplete="tel" style="box-sizing: border-box; width: 100%; min-height: 46px; padding: 8px 12px; font: inherit; color: #ffffff; background: transparent; border: 1px solid #ffffff; border-radius: 0"></div>
 <div style="display: flex; flex-direction: column; gap: 6px"><label for="f-home">Your household</label><textarea id="f-home" name="household" rows="4" style="box-sizing: border-box; width: 100%; padding: 10px 12px; font: inherit; color: #ffffff; background: transparent; border: 1px solid #ffffff; border-radius: 0; resize: vertical"></textarea></div>
-<button type="submit" style="min-height: 54px; background: transparent; color: #ffffff; font: inherit; letter-spacing: 0.04em; text-transform: uppercase; border: 1px solid #ffffff; border-radius: 0; cursor: pointer">Request a call</button>
+<div aria-hidden="true" style="position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden"><label for="f-website">Leave this empty</label><input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+<button id="call-send" type="submit" style="min-height: 54px; background: transparent; color: #ffffff; font: inherit; letter-spacing: 0.04em; text-transform: uppercase; border: 1px solid #ffffff; border-radius: 0; cursor: pointer">Request a call</button>
 <p id="form-note" role="status" style="margin: 0; min-height: 1.5em; font-size: 14px; color: #f2622e"></p>
 </form>
+<div id="call-done" tabindex="-1" style="display: none; flex-direction: column; gap: 16px; border: 1px solid #ffffff; padding: 24px; outline: none"><div style="font-family: Unbounded, 'Arial Black', Arial, sans-serif; font-weight: 900; font-size: 22px; line-height: 1.15; letter-spacing: -0.02em; text-transform: uppercase">Request received.</div><p style="margin: 0">We reply within one business day. To skip the wait, pick a time now and we will call you then.</p><a href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ1hPUGizvakkNetnewW9qkDs7X7LPR6BSsRNOxqYDSNRsPw6ahGLDdf2Ym-dY0f3dG50-mJv4Lm" target="_blank" rel="noopener" style="display: flex; align-items: center; justify-content: center; min-height: 54px; background: #f2622e; color: #000000; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; text-decoration: none; text-align: center; padding: 0 16px">Pick a time</a><p style="margin: 0; font-size: 13px; color: #b9b9b9">Opens our calendar in a new tab. It asks for your name and number once more so the call is held for you.</p></div>
 </div>
 </div>
 </section>
@@ -376,18 +378,42 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
 
 </div>
 <script>
-// A form sends nothing until its action is set to a form-service address.
+// Call-request form: sends to our own Google account, then offers a time on the booking calendar.
 (function () {
-  [['call-form', 'form-note'], ['brief-form', 'brief-note']].forEach(function (pair) {
-    var form = document.getElementById(pair[0]);
-    var note = document.getElementById(pair[1]);
-    if (!form) return;
+  var ENDPOINT = 'https://script.google.com/macros/s/AKfycbyLruyWRm0SeZV27FFDLmrv2C9GLwRYW_nDBmbUeSkqPUHiWhjprKzp-zORyeyfPaCKng/exec';
+  var form = document.getElementById('call-form');
+  var note = document.getElementById('form-note');
+  var done = document.getElementById('call-done');
+  var btn = document.getElementById('call-send');
+  if (form) {
+    var busy = false;
+    var fail = function () {
+      busy = false;
+      if (btn) { btn.disabled = false; btn.style.opacity = ''; }
+      if (note) note.textContent = 'That did not send. Please try again, or email info@strongpointgroup.us.';
+    };
     form.addEventListener('submit', function (e) {
-      if (!form.getAttribute('action')) {
-        e.preventDefault();
-        if (note) note.textContent = 'This form is not connected yet.';
-      }
+      e.preventDefault();
+      if (busy) return;
+      if (!ENDPOINT || !window.fetch || !window.URLSearchParams) { fail(); return; }
+      busy = true;
+      if (btn) { btn.disabled = true; btn.style.opacity = '0.6'; }
+      if (note) note.textContent = 'Sending...';
+      fetch(ENDPOINT, { method: 'POST', body: new URLSearchParams(new FormData(form)) })
+        .then(function (r) { return r.json(); })
+        .then(function (j) {
+          if (!j || !j.ok) { fail(); return; }
+          form.style.display = 'none';
+          if (done) { done.style.display = 'flex'; done.focus(); }
+        })
+        .catch(fail);
     });
+  }
+  // The newsletter form sends nothing until its action is set to a mailing-service address.
+  var brief = document.getElementById('brief-form');
+  var bnote = document.getElementById('brief-note');
+  if (brief) brief.addEventListener('submit', function (e) {
+    if (!brief.getAttribute('action')) { e.preventDefault(); if (bnote) bnote.textContent = 'This form is not connected yet.'; }
   });
 })();
 </script>
