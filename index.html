@@ -30,6 +30,13 @@ html{scroll-behavior:smooth}
 body{margin:0;background:#000000}
 a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid #f2622e;outline-offset:3px}
 @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+#call-bar{display:none}
+@media (max-width:720px){
+#call-bar{display:block;position:fixed;left:0;right:0;bottom:0;z-index:60;background:#000000;border-top:1px solid #ffffff;padding:10px 16px calc(10px + env(safe-area-inset-bottom));transition:transform .25s ease,visibility .25s}
+#call-bar.off{transform:translateY(110%);visibility:hidden}
+#call-bar a{display:flex;align-items:center;justify-content:center;min-height:48px;background:#f2622e;color:#000000;font-family:"Space Grotesk",system-ui,sans-serif;font-size:15px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;text-decoration:none}
+}
+@media (prefers-reduced-motion: reduce){#call-bar{transition:none}}
 /* sp-anim:start */
 @media (prefers-reduced-motion: no-preference) {
 .sp-anim .sp-a{animation-duration:.5s;animation-timing-function:cubic-bezier(.2,.7,.2,1);animation-fill-mode:both;animation-delay:var(--d,0s);animation-play-state:paused}
@@ -377,6 +384,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
 </footer>
 
 </div>
+<div id="call-bar"><a href="#contact">Book an intro call</a></div>
 <script>
 // Call-request form: sends to our own Google account, then offers a time on the booking calendar.
 (function () {
@@ -385,6 +393,14 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
   var note = document.getElementById('form-note');
   var done = document.getElementById('call-done');
   var btn = document.getElementById('call-send');
+  // Where the visitor came from. The postcard QR code opens the site with ?from=mailer.
+  var src = '';
+  var m = /[?&]from=([A-Za-z0-9_-]{1,30})(?:&|$)/.exec(window.location.search);
+  if (m) src = m[1].toLowerCase();
+  try {
+    if (src) window.sessionStorage.setItem('sp-from', src);
+    else src = window.sessionStorage.getItem('sp-from') || '';
+  } catch (err) {}
   if (form) {
     var busy = false;
     var fail = function () {
@@ -399,12 +415,16 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
       busy = true;
       if (btn) { btn.disabled = true; btn.style.opacity = '0.6'; }
       if (note) note.textContent = 'Sending...';
-      fetch(ENDPOINT, { method: 'POST', body: new URLSearchParams(new FormData(form)) })
+      var data = new URLSearchParams(new FormData(form));
+      if (src) data.set('source', src);
+      fetch(ENDPOINT, { method: 'POST', body: data })
         .then(function (r) { return r.json(); })
         .then(function (j) {
           if (!j || !j.ok) { fail(); return; }
           form.style.display = 'none';
           if (done) { done.style.display = 'flex'; done.focus(); }
+          var bar = document.getElementById('call-bar');
+          if (bar && bar.parentNode) bar.parentNode.removeChild(bar);
         })
         .catch(fail);
     });
@@ -415,6 +435,23 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
   if (brief) brief.addEventListener('submit', function (e) {
     if (!brief.getAttribute('action')) { e.preventDefault(); if (bnote) bnote.textContent = 'This form is not connected yet.'; }
   });
+})();
+</script>
+<script>
+// Phone call bar: stays at the bottom of the screen until the form or the footer is in view.
+(function () {
+  var bar = document.getElementById('call-bar');
+  if (!bar || !('IntersectionObserver' in window)) return;
+  var inView = [];
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) {
+      var i = inView.indexOf(en.target);
+      if (en.isIntersecting && i < 0) inView.push(en.target);
+      if (!en.isIntersecting && i >= 0) inView.splice(i, 1);
+    });
+    if (inView.length) bar.classList.add('off'); else bar.classList.remove('off');
+  });
+  [document.getElementById('contact'), document.querySelector('footer')].forEach(function (el) { if (el) io.observe(el); });
 })();
 </script>
 <script>

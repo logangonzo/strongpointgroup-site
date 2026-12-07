@@ -30,6 +30,13 @@ html{scroll-behavior:smooth}
 body{margin:0;background:#000000}
 a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid #f2622e;outline-offset:3px}
 @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+#call-bar{display:none}
+@media (max-width:720px){
+#call-bar{display:block;position:fixed;left:0;right:0;bottom:0;z-index:60;background:#000000;border-top:1px solid #ffffff;padding:10px 16px calc(10px + env(safe-area-inset-bottom));transition:transform .25s ease,visibility .25s}
+#call-bar.off{transform:translateY(110%);visibility:hidden}
+#call-bar a{display:flex;align-items:center;justify-content:center;min-height:48px;background:#f2622e;color:#000000;font-family:"Space Grotesk",system-ui,sans-serif;font-size:15px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;text-decoration:none}
+}
+@media (prefers-reduced-motion: reduce){#call-bar{transition:none}}
 /* sp-anim:start */
 @media (prefers-reduced-motion: no-preference) {
 .sp-anim .sp-a{animation-duration:.5s;animation-timing-function:cubic-bezier(.2,.7,.2,1);animation-fill-mode:both;animation-delay:var(--d,0s);animation-play-state:paused}
