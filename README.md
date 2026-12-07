@@ -15,5 +15,5 @@ Static site for Strongpoint Group. No build step: the host serves this folder as
 - `strongpoint-watch-sample-78722.pdf`: the sample monthly briefing.
 - `logan-gonzales-3.jpg`: the founder photo.
 - `fonts/`: Unbounded, Space Grotesk, JetBrains Mono and Comic Relief (SIL Open Font License), served from this site.
-- `strongpoint-share.jpg`: the picture shown when the link is texted or shared. `apple-touch-icon.png`: the home-screen icon.
+- `strongpoint-share-2.jpg`: the picture shown when the link is texted or shared. `apple-touch-icon.png`: the home-screen icon.
 - `favicon.svg`, `robots.txt`.
