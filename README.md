@@ -8,7 +8,7 @@ Static site for Strongpoint Group. No build step: the host serves this folder as
 
 ## Files
 - `index.html`: the home page.
-- `field-notes.html`: six short, sourced articles.
+- `field-notes.html`: seven short, sourced articles.
 - `strongpoint-watch-sample-78722.pdf`: the sample monthly briefing.
 - `strongpoint-sample-plan.pdf`: a three-page excerpt of a fictional family's plan.
 - `chest.html`: the Strongpoint Chest drawing. Hover or tap an item to read what it is for.
