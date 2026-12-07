@@ -16,54 +16,32 @@
 <meta property="og:image:alt" content="Strongpoint Group. When the city goes dark, your home holds.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://strongpointgroup.us/strongpoint-share.jpg">
+<meta name="theme-color" content="#0b0d10">
 <link rel="canonical" href="https://strongpointgroup.us/chest.html">
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="fonts/space-grotesk-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{font-family:"Unbounded";font-weight:700;font-display:swap;src:url("fonts/unbounded-latin-700-normal.woff2") format("woff2")}
-@font-face{font-family:"Unbounded";font-weight:900;font-display:swap;src:url("fonts/unbounded-latin-900-normal.woff2") format("woff2")}
 @font-face{font-family:"Space Grotesk";font-weight:400;font-display:swap;src:url("fonts/space-grotesk-latin-400-normal.woff2") format("woff2")}
 @font-face{font-family:"Space Grotesk";font-weight:500;font-display:swap;src:url("fonts/space-grotesk-latin-500-normal.woff2") format("woff2")}
 @font-face{font-family:"Space Grotesk";font-weight:700;font-display:swap;src:url("fonts/space-grotesk-latin-700-normal.woff2") format("woff2")}
-html{scroll-behavior:smooth}
-body{margin:0;background:#000000}
-a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid #f2622e;outline-offset:3px}
+@font-face{font-family:"JetBrains Mono";font-weight:400;font-display:swap;src:url("fonts/jetbrains-mono-latin-400-normal.woff2") format("woff2")}
+@font-face{font-family:"JetBrains Mono";font-weight:500;font-display:swap;src:url("fonts/jetbrains-mono-latin-500-normal.woff2") format("woff2")}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
-#call-bar{display:none}
-@media (max-width:720px){
-#call-bar{display:block;position:fixed;left:0;right:0;bottom:0;z-index:60;background:#000000;border-top:1px solid #ffffff;padding:10px 16px calc(10px + env(safe-area-inset-bottom));transition:transform .25s ease,visibility .25s}
-#call-bar.off{transform:translateY(110%);visibility:hidden}
-#call-bar a{display:flex;align-items:center;justify-content:center;min-height:48px;background:#f2622e;color:#000000;font-family:"Space Grotesk",system-ui,sans-serif;font-size:15px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;text-decoration:none}
-}
-@media (prefers-reduced-motion: reduce){#call-bar{transition:none}}
-/* sp-anim:start */
-@media (prefers-reduced-motion: no-preference) {
-.sp-anim .sp-a{animation-duration:.5s;animation-timing-function:cubic-bezier(.2,.7,.2,1);animation-fill-mode:both;animation-delay:var(--d,0s);animation-play-state:paused}
-.sp-anim.sp-play .sp-a{animation-play-state:running}
-.sp-anim .sp-fade{animation-name:sp-fade}
-.sp-anim .sp-slow{animation-duration:.8s}
-.sp-anim .sp-ring{animation-name:sp-ring}
-.sp-anim .sp-key{animation-name:sp-key;animation-duration:.7s}
-.sp-anim .sp-pop{animation-name:sp-pop;transform-box:fill-box;transform-origin:center}
-.sp-anim .sp-fwd,.sp-anim .sp-rev{stroke-dasharray:1 1}
-.sp-anim .sp-fwd{animation-name:sp-fwd;animation-duration:.6s;animation-timing-function:ease-in-out}
-.sp-anim .sp-rev{animation-name:sp-rev;animation-timing-function:ease-in-out}
-.sp-anim.sp-play .sp-breathe{animation:sp-breathe 5s ease-in-out 4.9s infinite}
-}
-@keyframes sp-fade{from{opacity:0}}
-@keyframes sp-ring{from{opacity:.2}}
-@keyframes sp-key{from{opacity:.28}}
-@keyframes sp-pop{from{opacity:0;transform:scale(.2)}}
-@keyframes sp-fwd{from{stroke-dashoffset:1;opacity:0}3%{opacity:1}to{stroke-dashoffset:0}}
-@keyframes sp-rev{from{stroke-dashoffset:-1;opacity:0}3%{opacity:1}to{stroke-dashoffset:0}}
-@keyframes sp-breathe{50%{opacity:.55}}
-/* sp-anim:end */
+.sp-menupanel[hidden]{display:none!important}
+@container (min-width:761px){.sp-menupanel{display:none!important}}
+body{margin:0;background:#0b0d10}
+a{color:inherit}
+.sp-nav a:hover,.sp-foot a:hover,.sp-chip:hover{color:#f2622e}
+.sp-src a:hover{color:#000000}
+@container (max-width:760px){.sp-nav,.sp-navbtn{display:none!important}.sp-menubtn{display:inline-flex!important}}
+a:focus-visible,button:focus-visible{outline:2px solid #ffffff;outline-offset:3px}
 @font-face{font-family:"Comic Relief";font-weight:400;font-display:swap;src:url("fonts/comic-relief-Regular.woff2") format("woff2")}
 @font-face{font-family:"Comic Relief";font-weight:700;font-display:swap;src:url("fonts/comic-relief-Bold.woff2") format("woff2")}
 .sp-chest,.sp-chest *,.card,.card *{box-sizing:border-box}
-.sp-chest{font-size:17px}
-.sp-chest .lnk{color:#fff}
 .keyrow{display:flex;flex-wrap:wrap;gap:10px 26px;margin:26px 0 14px;font-size:15px;color:#e6e6e6}
 .keyrow span{display:inline-flex;align-items:center;gap:9px}
 .hint{font-size:16.5px;line-height:1.4;color:#fff;margin:0 0 14px}
@@ -131,37 +109,68 @@ h2{font-family:Unbounded,"Arial Black",Arial,sans-serif;font-weight:900;text-tra
 .chest-svg .it.on .tag{transform:scale(1.25)}
 @media (prefers-reduced-motion: reduce){.chest-svg .ring,.chest-svg .it .tag{transition:none}}
 
+.sp-chest{font-size:17px}
+.sp-chest .keyrow{margin:0 0 14px;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#d9dce0}
+.sp-chest .hint{color:#d9dce0}
+.sp-chest .hint b{color:#f2622e;font-weight:500}
+.sp-chest .sheet,.sp-chest .scroll{border-radius:2px}
+.sp-chest h2{font-family:inherit;font-weight:500;text-transform:none;letter-spacing:-.01em;font-size:clamp(28px,2.9cqw,40px);line-height:1.1;margin:0 0 10px;color:#ffffff}
+.sp-chest .sec{padding:clamp(40px,5cqw,72px) 0 0}
+.sp-chest .sec>p{color:#c9cdd2;margin:0 0 24px;max-width:720px}
+.sp-chest .groups h3{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12px;letter-spacing:.14em;font-weight:500;color:#f2622e;margin:0 0 10px}
+.sp-chest .li{border-bottom:1px solid rgba(255,255,255,.16);font-size:16px;padding:11px 4px;min-height:44px}
+.sp-chest .why{gap:20px}
+.sp-chest .why div{border:1px solid rgba(255,255,255,.16);background:#171b20;padding:22px}
+.sp-chest .why b{font-weight:500;font-size:19px;line-height:1.2;color:#ffffff}
+.sp-chest .why p{font-size:16px;color:#c9cdd2}
+.sp-chest .ctas{gap:14px 28px;padding:clamp(36px,4.4cqw,60px) 0 0}
+.sp-chest .lnk{display:inline-flex;align-items:center;min-height:44px;color:#ffffff;font-family:'JetBrains Mono',ui-monospace,monospace;font-weight:500;font-size:13px;letter-spacing:.1em;text-transform:uppercase;border-bottom:0;padding-bottom:0;text-decoration:underline;text-underline-offset:5px}
+.sp-chest .lnk:hover{color:#f2622e}
+
 </style>
 </head>
 <body>
-<div style="container-type: inline-size; box-sizing: border-box; background: #000000; color: #ffffff; font-family: 'Space Grotesk', system-ui, sans-serif; font-size: 16px; line-height: 1.5">
+<div id="top" style="container-type: inline-size; box-sizing: border-box; background: #0b0d10; color: #f4f2ee; font-family: 'Space Grotesk', system-ui, sans-serif; font-size: 17px; line-height: 1.5">
 
-<section id="top" style="background: #000000; padding: clamp(20px, 3.2cqw, 40px) clamp(20px, 5cqw, 64px) clamp(28px, 4cqw, 52px)">
-<header style="max-width: 1150px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 12px 28px">
-<a href="./#top" aria-label="Strongpoint Group home" style="display: flex; align-items: center; justify-content: center; box-sizing: border-box; width: clamp(72px, 8.6cqw, 108px); height: clamp(72px, 8.6cqw, 108px); border: 3px solid #ffffff; border-radius: 10px; text-decoration: none">
-<svg aria-hidden="true" viewBox="0 0 9 9" shape-rendering="crispEdges" style="width: 62%; height: 62%"><g fill="#ffffff"><rect x="0" y="0" width="1" height="9"></rect><rect x="0" y="0" width="9" height="1"></rect><rect x="8" y="0" width="1" height="9"></rect><rect x="2" y="8" width="7" height="1"></rect><rect x="2" y="2" width="1" height="7"></rect><rect x="2" y="2" width="5" height="1"></rect><rect x="6" y="2" width="1" height="5"></rect><rect x="4" y="6" width="3" height="1"></rect></g><rect x="4" y="4" width="1" height="1" fill="#f2622e"></rect></svg>
+<header style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 28px; padding: clamp(18px, 2.2cqw, 30px) clamp(20px, 4.4cqw, 64px)">
+<a href="./" aria-label="Strongpoint Group home" style="display: flex; align-items: center; gap: 12px; text-decoration: none; color: #ffffff">
+<svg aria-hidden="true" viewBox="0 0 9 9" shape-rendering="crispEdges" style="width: 30px; height: 30px"><g fill="#ffffff"><rect x="0" y="0" width="1" height="9"></rect><rect x="0" y="0" width="9" height="1"></rect><rect x="8" y="0" width="1" height="9"></rect><rect x="2" y="8" width="7" height="1"></rect><rect x="2" y="2" width="1" height="7"></rect><rect x="2" y="2" width="5" height="1"></rect><rect x="6" y="2" width="1" height="5"></rect><rect x="4" y="6" width="3" height="1"></rect></g><rect x="4" y="4" width="1" height="1" fill="#f2622e"></rect></svg>
+<span style="font-family: Unbounded, 'Arial Black', Arial, sans-serif; font-weight: 700; font-size: 17px; letter-spacing: 0.06em">STRONGPOINT</span>
 </a>
-<nav aria-label="Main" style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px clamp(18px, 2.6cqw, 34px); font-size: 16px; padding-top: clamp(18px, 2.6cqw, 34px)">
-<a href="./#top" style="color: #ffffff; text-decoration: none; padding: 10px 0">Home</a>
-<a href="./#services" style="color: #ffffff; text-decoration: none; padding: 10px 0">Services</a>
-<a href="./#how" style="color: #ffffff; text-decoration: none; padding: 10px 0">How it works</a>
-<a href="./#about" style="color: #ffffff; text-decoration: none; padding: 10px 0">About</a>
-<a href="./#faq" style="color: #ffffff; text-decoration: none; padding: 10px 0">FAQ</a>
-<a href="field-notes.html" style="color: #ffffff; text-decoration: none; padding: 10px 0">Field notes</a>
-<a href="./#contact" style="display: inline-flex; align-items: center; box-sizing: border-box; min-height: 44px; padding: 8px 18px; color: #ffffff; text-decoration: none; border: 1px solid #ffffff; letter-spacing: 0.04em; text-transform: uppercase; font-size: 14px">Book a call</a>
+<nav aria-label="Main" style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px clamp(16px, 2.2cqw, 30px); font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase">
+<span class="sp-nav" style="display: flex; flex-wrap: wrap; gap: 6px clamp(16px, 2.2cqw, 30px)">
+<a href="./" style="color: #ffffff; text-decoration: none; text-underline-offset: 6px; padding: 14px 0">Home</a>
+<a href="./#services" style="color: #ffffff; text-decoration: none; text-underline-offset: 6px; padding: 14px 0">Services</a>
+<a href="./#how" style="color: #ffffff; text-decoration: none; text-underline-offset: 6px; padding: 14px 0">How it works</a>
+<a href="./#about" style="color: #ffffff; text-decoration: none; text-underline-offset: 6px; padding: 14px 0">About</a>
+<a href="./#faq" style="color: #ffffff; text-decoration: none; text-underline-offset: 6px; padding: 14px 0">FAQ</a>
+<a href="field-notes.html" style="color: #ffffff; text-decoration: none; text-underline-offset: 6px; padding: 14px 0">Field notes</a>
+</span>
+<a class="sp-navbtn" href="./#contact" style="display: inline-flex; align-items: center; min-height: 44px; box-sizing: border-box; padding: 0 16px; border: 1px solid rgba(255,255,255,0.6); border-radius: 2px; color: #ffffff; text-decoration: none">Book a call</a>
+<button id="sp-menubtn" class="sp-menubtn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="sp-menu" style="display: none; align-items: center; justify-content: center; width: 48px; height: 48px; padding: 0; background: transparent; border: 1px solid rgba(255,255,255,0.6); border-radius: 2px; color: #ffffff; cursor: pointer"><svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" style="width: 20px; height: 20px"><path d="M3 6h14M3 10h14M3 14h14"></path></svg></button>
 </nav>
 </header>
+<nav id="sp-menu" hidden class="sp-menupanel" aria-label="Menu" style="display: flex; flex-direction: column; padding: 0 clamp(20px, 4.4cqw, 64px) 20px; background: #0b0d10; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 14px; letter-spacing: 0.1em; text-transform: uppercase">
+<a href="./" style="display: flex; align-items: center; justify-content: space-between; min-height: 54px; border-top: 1px solid rgba(255,255,255,0.16); color: #ffffff; text-decoration: none">Home<svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" style="width: 14px; height: 14px"><path d="M2 8h11M9 4l4 4-4 4"></path></svg></a>
+<a href="./#services" style="display: flex; align-items: center; justify-content: space-between; min-height: 54px; border-top: 1px solid rgba(255,255,255,0.16); color: #ffffff; text-decoration: none">Services<svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" style="width: 14px; height: 14px"><path d="M2 8h11M9 4l4 4-4 4"></path></svg></a>
+<a href="./#how" style="display: flex; align-items: center; justify-content: space-between; min-height: 54px; border-top: 1px solid rgba(255,255,255,0.16); color: #ffffff; text-decoration: none">How it works<svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" style="width: 14px; height: 14px"><path d="M2 8h11M9 4l4 4-4 4"></path></svg></a>
+<a href="./#about" style="display: flex; align-items: center; justify-content: space-between; min-height: 54px; border-top: 1px solid rgba(255,255,255,0.16); color: #ffffff; text-decoration: none">About<svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" style="width: 14px; height: 14px"><path d="M2 8h11M9 4l4 4-4 4"></path></svg></a>
+<a href="./#faq" style="display: flex; align-items: center; justify-content: space-between; min-height: 54px; border-top: 1px solid rgba(255,255,255,0.16); color: #ffffff; text-decoration: none">FAQ<svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" style="width: 14px; height: 14px"><path d="M2 8h11M9 4l4 4-4 4"></path></svg></a>
+<a href="field-notes.html" style="display: flex; align-items: center; justify-content: space-between; min-height: 54px; border-top: 1px solid rgba(255,255,255,0.16); color: #ffffff; text-decoration: none">Field notes<svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" style="width: 14px; height: 14px"><path d="M2 8h11M9 4l4 4-4 4"></path></svg></a>
+<a href="./#contact" style="display: flex; align-items: center; justify-content: center; min-height: 54px; margin-top: 14px; background: #f2622e; color: #0b0d10; border-radius: 2px; text-decoration: none; font-weight: 500">Book an intro call</a>
+</nav>
 
-<div style="max-width: 1150px; margin: 0 auto; padding-top: clamp(28px, 4cqw, 52px); display: flex; flex-direction: column; gap: clamp(14px, 2cqw, 22px)">
-<div style="font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase; color: #f2622e; font-weight: 700">The Build</div>
-<h1 style="margin: 0; font-family: Unbounded, 'Arial Black', Arial, sans-serif; font-weight: 900; letter-spacing: -0.02em; text-transform: uppercase; font-size: clamp(30px, 5.1cqw, 66px); line-height: 1">The Strongpoint Chest.</h1>
-<p style="margin: 0; font-family: Unbounded, 'Arial Black', Arial, sans-serif; font-weight: 700; font-size: clamp(17px, 2.2cqw, 24px); color: #f2622e">No two are the same.</p>
-<p style="margin: 0; max-width: 840px; font-size: clamp(17px, 1.75cqw, 22px); line-height: 1.35">We start with what you already own, then build a chest that holds what is missing. This sketch shows what one can hold. Yours is decided at your Consult and packed during the Build.</p>
+<section style="padding: clamp(36px, 5cqw, 80px) clamp(20px, 4.4cqw, 64px) clamp(28px, 3.4cqw, 48px)">
+<div style="max-width: 1312px; margin: 0 auto; display: flex; flex-direction: column; gap: 22px">
+<p style="margin: 0; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; color: #d9dce0">The Build</p>
+<h1 style="margin: 0; font-weight: 500; font-size: clamp(40px, 6.4cqw, 92px); line-height: 1; letter-spacing: -0.02em; color: #ffffff">The Strongpoint Chest.</h1>
+<p style="margin: 0; font-weight: 500; font-size: clamp(22px, 2.4cqw, 32px); line-height: 1.15; color: #f2622e">No two are the same.</p>
+<p style="margin: 0; max-width: 760px; font-size: clamp(17px, 1.5cqw, 21px); color: #d9dce0">We start with what you already own, then build a chest that holds what is missing. This sketch shows what one can hold. Yours is decided at your Consult and packed during the Build.</p>
 </div>
 </section>
 
-<section aria-label="The Strongpoint Chest" style="background: #000000; padding: clamp(4px, 1cqw, 12px) clamp(20px, 5cqw, 64px) clamp(40px, 6cqw, 80px)">
-<div class="sp-chest" style="max-width: 1150px; margin: 0 auto">
+<section aria-label="The Strongpoint Chest" style="padding: 0 clamp(20px, 4.4cqw, 64px) clamp(48px, 6cqw, 92px)">
+<div class="sp-chest" style="max-width: 1312px; margin: 0 auto">
 <div class="keyrow" aria-label="Key"><span><svg class="mt" viewBox="0 0 26 26" width="22" height="22" aria-hidden="true"><g class="tag"><circle cx="13" cy="13" r="10.5" fill="#2c2a27"/><text x="13" y="17" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff" class="num"></text></g></svg>In every chest</span><span><svg class="mt" viewBox="0 0 26 26" width="22" height="22" aria-hidden="true"><g class="tag"><circle cx="13" cy="13" r="10.5" fill="#ffffff" stroke="#f2622e" stroke-width="1.8" stroke-dasharray="3.2 2.4"/><text x="13" y="17" text-anchor="middle" font-size="11.5" font-weight="700" fill="#f2622e" class="num"></text></g></svg>Chosen at your Consult</span><span><svg class="mt" viewBox="0 0 26 26" width="22" height="22" aria-hidden="true"><g class="tag"><rect x="2.5" y="2.5" width="21.0" height="21.0" rx="3" fill="#ffffff" stroke="#2c2a27" stroke-width="1.5"/><text x="13" y="17" text-anchor="middle" font-size="11.5" font-weight="700" fill="#2c2a27" class="num"></text></g></svg>Staged nearby, sized for you</span></div>
 <p class="hint"><span class="d"><b>Hover over each item to learn more.</b> Click to keep the note open.</span><span class="m"><b>Tap each item to learn more.</b> Drag sideways to see the whole chest.</span></p>
 <div class="sheet" id="sheet">
@@ -537,30 +546,43 @@ h2{font-family:Unbounded,"Arial Black",Arial,sans-serif;font-weight:900;text-tra
 <div class="groups"><div><h3>In the lid</h3><button class="li" type="button" data-id="plan"><svg class="mt" viewBox="0 0 26 26" width="22" height="22" aria-hidden="true"><g class="tag"><circle cx="13" cy="13" r="10.5" fill="#2c2a27"/><text x="13" y="17" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff" class="num">1</text></g></svg><span>Your plan</span></button><button class="li" type="button" data-id="maps"><svg class="mt" viewBox="0 0 26 26" width="22" height="22" aria-hidden="true"><g class="tag"><circle cx="13" cy="13" r="10.5" fill="#2c2a27"/><text x="13" y="17" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff" class="num">2</text></g></svg><span>Paper maps</span></button><button class="li" type="button" data-id="cards"><svg class="mt" viewBox="0 0 26 26" width="22" height="22" aria-hidden="true"><g class="tag"><circle cx="13" cy="13" r="10.5" fill="#2c2a27"/><text x="13" y="17" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff" class="num">3</text></g></svg><span>Wallet cards</span></button><button class="li" type="button" data-id="pouch"><svg class="mt" viewBox="0 0 26 26" width="22" height="22" aria-hidden="true"><g class="tag"><circle cx="13" cy="13" r="10.5" fill="#ffffff" stroke="#f2622e" stroke-width="1.8" stroke-dasharray="3.2 2.4"/><text x="13" y="17" text-anchor="middle" font-size="11.5" font-weight="700" fill="#f2622e" class="num">4</text></g></svg><span>Document pouch</span></button><button class="li" type="button" data-id="inventory"><svg class="mt" viewBox="0 0 26 26" width="22" height="22" aria-hidden="true"><g class="tag"><circle cx="13" cy="13" r="10.5" fill="#2c2a27"/><text x="13" y="17" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff" class="num">5</text></g></svg><span>Inventory card</span></button></div><div><h3>In the chest</h3><button class="li" type="button" data-id="lantern"><svg class="mt" viewBox="0 0 26 26" width="22" height="22" aria-hidden="true"><g class="tag"><circle cx="13" cy="13" r="10.5" fill="#2c2a27"/><text x="13" y="17" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff" class="num">6</text></g></svg><span>Lantern</span></button><button class="li" type="button" data-id="firstaid"><svg class="mt" viewBox="0 0 26 26" width="22" height="22" aria-hidden="true"><g class="tag"><circle cx="13" cy="13" r="10.5" fill="#2c2a27"/><text x="13" y="17" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff" class="num">7</text></g></svg><span>First aid kit</span></button><button class="li" type="button" data-id="trauma"><svg class="mt" viewBox="0 0 26 26" width="22" height="22" aria-hidden="true"><g class="tag"><circle cx="13" cy="13" r="10.5" fill="#ffffff" stroke="#f2622e" stroke-width="1.8" stroke-dasharray="3.2 2.4"/><text x="13" y="17" text-anchor="middle" font-size="11.5" font-weight="700" fill="#f2622e" class="num">8</text></g></svg><span>Trauma kit</span></button><button class="li" type="button" data-id="radio"><svg class="mt" viewBox="0 0 26 26" width="22" height="22" aria-hidden="true"><g class="tag"><circle cx="13" cy="13" r="10.5" fill="#2c2a27"/><text x="13" y="17" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff" class="num">9</text></g></svg><span>Emergency radio</span></button><button class="li" type="button" data-id="filter"><svg class="mt" viewBox="0 0 26 26" width="22" height="22" aria-hidden="true"><g class="tag"><circle cx="13" cy="13" r="10.5" fill="#ffffff" stroke="#f2622e" stroke-width="1.8" stroke-dasharray="3.2 2.4"/><text x="13" y="17" text-anchor="middle" font-size="11.5" font-weight="700" fill="#f2622e" class="num">10</text></g></svg><span>Water filter</span></button><button class="li" type="button" data-id="sheeting"><svg class="mt" viewBox="0 0 26 26" width="22" height="22" aria-hidden="true"><g class="tag"><circle cx="13" cy="13" r="10.5" fill="#ffffff" stroke="#f2622e" stroke-width="1.8" stroke-dasharray="3.2 2.4"/><text x="13" y="17" text-anchor="middle" font-size="11.5" font-weight="700" fill="#f2622e" class="num">11</text></g></svg><span>Sheeting and tape</span></button><button class="li" type="button" data-id="key"><svg class="mt" viewBox="0 0 26 26" width="22" height="22" aria-hidden="true"><g class="tag"><circle cx="13" cy="13" r="10.5" fill="#ffffff" stroke="#f2622e" stroke-width="1.8" stroke-dasharray="3.2 2.4"/><text x="13" y="17" text-anchor="middle" font-size="11.5" font-weight="700" fill="#f2622e" class="num">12</text></g></svg><span>Shutoff key</span></button></div><div><h3>In the tray</h3><button class="li" type="button" data-id="headlamps"><svg class="mt" viewBox="0 0 26 26" width="22" height="22" aria-hidden="true"><g class="tag"><circle cx="13" cy="13" r="10.5" fill="#2c2a27"/><text x="13" y="17" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff" class="num">13</text></g></svg><span>Headlamps</span></button><button class="li" type="button" data-id="batteries"><svg class="mt" viewBox="0 0 26 26" width="22" height="22" aria-hidden="true"><g class="tag"><circle cx="13" cy="13" r="10.5" fill="#2c2a27"/><text x="13" y="17" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff" class="num">14</text></g></svg><span>Spare batteries</span></button><button class="li" type="button" data-id="bank"><svg class="mt" viewBox="0 0 26 26" width="22" height="22" aria-hidden="true"><g class="tag"><circle cx="13" cy="13" r="10.5" fill="#ffffff" stroke="#f2622e" stroke-width="1.8" stroke-dasharray="3.2 2.4"/><text x="13" y="17" text-anchor="middle" font-size="11.5" font-weight="700" fill="#f2622e" class="num">15</text></g></svg><span>Power banks</span></button><button class="li" type="button" data-id="co"><svg class="mt" viewBox="0 0 26 26" width="22" height="22" aria-hidden="true"><g class="tag"><circle cx="13" cy="13" r="10.5" fill="#ffffff" stroke="#f2622e" stroke-width="1.8" stroke-dasharray="3.2 2.4"/><text x="13" y="17" text-anchor="middle" font-size="11.5" font-weight="700" fill="#f2622e" class="num">16</text></g></svg><span>Carbon monoxide alarms</span></button><button class="li" type="button" data-id="whistle"><svg class="mt" viewBox="0 0 26 26" width="22" height="22" aria-hidden="true"><g class="tag"><circle cx="13" cy="13" r="10.5" fill="#2c2a27"/><text x="13" y="17" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff" class="num">17</text></g></svg><span>Whistles</span></button><button class="li" type="button" data-id="yours"><svg class="mt" viewBox="0 0 26 26" width="22" height="22" aria-hidden="true"><g class="tag"><circle cx="13" cy="13" r="10.5" fill="#ffffff" stroke="#f2622e" stroke-width="1.8" stroke-dasharray="3.2 2.4"/><text x="13" y="17" text-anchor="middle" font-size="11.5" font-weight="700" fill="#f2622e" class="num">?</text></g></svg><span>Left open for you</span></button></div><div><h3>Staged nearby</h3><button class="li" type="button" data-id="station"><svg class="mt" viewBox="0 0 26 26" width="22" height="22" aria-hidden="true"><g class="tag"><rect x="2.5" y="2.5" width="21.0" height="21.0" rx="3" fill="#ffffff" stroke="#2c2a27" stroke-width="1.5"/><text x="13" y="17" text-anchor="middle" font-size="11.5" font-weight="700" fill="#2c2a27" class="num">18</text></g></svg><span>Battery power</span></button><button class="li" type="button" data-id="water"><svg class="mt" viewBox="0 0 26 26" width="22" height="22" aria-hidden="true"><g class="tag"><rect x="2.5" y="2.5" width="21.0" height="21.0" rx="3" fill="#ffffff" stroke="#2c2a27" stroke-width="1.5"/><text x="13" y="17" text-anchor="middle" font-size="11.5" font-weight="700" fill="#2c2a27" class="num">19</text></g></svg><span>Water</span></button><button class="li" type="button" data-id="ext"><svg class="mt" viewBox="0 0 26 26" width="22" height="22" aria-hidden="true"><g class="tag"><rect x="2.5" y="2.5" width="21.0" height="21.0" rx="3" fill="#ffffff" stroke="#2c2a27" stroke-width="1.5"/><text x="13" y="17" text-anchor="middle" font-size="11.5" font-weight="700" fill="#2c2a27" class="num">20</text></g></svg><span>Fire extinguishers</span></button><button class="li" type="button" data-id="food"><svg class="mt" viewBox="0 0 26 26" width="22" height="22" aria-hidden="true"><g class="tag"><rect x="2.5" y="2.5" width="21.0" height="21.0" rx="3" fill="#ffffff" stroke="#2c2a27" stroke-width="1.5"/><text x="13" y="17" text-anchor="middle" font-size="11.5" font-weight="700" fill="#2c2a27" class="num">21</text></g></svg><span>Food</span></button><button class="li" type="button" data-id="bucket"><svg class="mt" viewBox="0 0 26 26" width="22" height="22" aria-hidden="true"><g class="tag"><rect x="2.5" y="2.5" width="21.0" height="21.0" rx="3" fill="#ffffff" stroke="#2c2a27" stroke-width="1.5"/><text x="13" y="17" text-anchor="middle" font-size="11.5" font-weight="700" fill="#2c2a27" class="num">22</text></g></svg><span>Sanitation</span></button></div></div></div>
 <div class="sec"><h2>Why yours will be different</h2><p>The list above is a starting point. What goes in depends on who lives in your house and what you already have.</p>
 <div class="why"><div><b>A newborn at home</b><p>Formula, diapers and a way to warm a bottle without power go in.</p></div><div><b>Someone who depends on a powered medical device</b><p>The battery is sized around that device first, then tested with it during your drill.</p></div><div><b>An all-electric house</b><p>There is no gas to cook or heat with, so the plan leans on battery power and food that needs no cooking.</p></div><div><b>Two big dogs</b><p>Their food and water are counted in, with a spare leash and bowl.</p></div></div></div>
-<div class="ctas" style="padding-bottom: 0"><a href="./#contact" style="display: inline-flex; align-items: center; box-sizing: border-box; min-height: 54px; padding: 10px 26px; color: #ffffff; text-decoration: none; border: 1px solid #ffffff; letter-spacing: 0.04em; text-transform: uppercase; font-size: 15px">Book an intro call</a><a class="lnk" href="strongpoint-chest.pdf" target="_blank" rel="noopener">Printable version (PDF)</a></div>
-<p style="margin: 22px 0 0; font-size: 14px; color: #b9b9b9">The items shown are examples, not a fixed list.</p>
+<div class="ctas"><a href="./#contact" style="display: inline-flex; align-items: center; gap: 14px; min-height: 52px; box-sizing: border-box; padding: 0 22px; background: #f2622e; color: #0b0d10; border-radius: 2px; text-decoration: none; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 13px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase">Book an intro call<svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" style="width: 14px; height: 14px"><path d="M2 8h11M9 4l4 4-4 4"></path></svg></a><a class="lnk" href="strongpoint-chest.pdf" target="_blank" rel="noopener">Printable version (PDF)</a></div>
+<p style="margin: 22px 0 0; font-size: 14px; color: #b4b9bf">The items shown are examples, not a fixed list.</p>
 </div>
 </section>
 
-<footer style="background: #ffffff; color: #000000; padding: clamp(26px, 3.4cqw, 44px) clamp(20px, 5cqw, 64px)">
-<div style="max-width: 1150px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px">
-<div style="font-family: Unbounded, 'Arial Black', Arial, sans-serif; font-weight: 900; font-size: clamp(20px, 2cqw, 25px); letter-spacing: -0.02em; text-transform: uppercase">Strongpoint Group</div>
-<nav aria-label="Footer" style="display: flex; flex-wrap: wrap; gap: 2px 26px; font-size: 15px; font-weight: 500">
-<a href="./#services" style="color: #000000; text-decoration: underline; text-underline-offset: 4px; padding: 8px 0">Services</a>
-<a href="./#how" style="color: #000000; text-decoration: underline; text-underline-offset: 4px; padding: 8px 0">How it works</a>
-<a href="field-notes.html" style="color: #000000; text-decoration: underline; text-underline-offset: 4px; padding: 8px 0">Field notes</a>
-<a href="chest.html" style="color: #000000; text-decoration: underline; text-underline-offset: 4px; padding: 8px 0">Inside a chest</a>
-<a href="./#contact" style="color: #000000; text-decoration: underline; text-underline-offset: 4px; padding: 8px 0; font-weight: 700">Book an intro call</a>
-</nav>
-<div style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; line-height: 1.5; color: #3d3d3d; max-width: 860px">
-<div>In-home emergency planning · Austin, Texas · <a href="mailto:info@strongpointgroup.us" style="color: #000000; text-decoration: underline; text-underline-offset: 3px">info@strongpointgroup.us</a></div>
-<div>Preparation reduces risk and cannot guarantee an outcome. Work that requires a license is done by licensed trades, scheduled by Strongpoint. Not affiliated with or endorsed by the U.S. Navy or the Department of Defense.</div>
-<div>© 2026. All rights reserved.</div>
+<footer class="sp-foot" style="padding: clamp(36px, 4.4cqw, 64px) clamp(20px, 4.4cqw, 64px); background: #0b0d10; color: #c9cdd2">
+<div style="max-width: 1312px; margin: 0 auto; display: flex; flex-direction: column; gap: 32px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 28px 48px">
+<div style="display: flex; flex-direction: column; gap: 12px; max-width: 360px">
+<span style="font-family: Unbounded, 'Arial Black', Arial, sans-serif; font-weight: 700; font-size: 17px; letter-spacing: 0.06em; color: #ffffff">STRONGPOINT</span>
+<span>In-home emergency planning · Austin, Texas</span>
+<a href="mailto:info@strongpointgroup.us" style="color: #ffffff; padding: 10px 0">info@strongpointgroup.us</a>
 </div>
+<nav aria-label="Footer" style="display: flex; flex-wrap: wrap; gap: 4px 32px; align-content: flex-start; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase">
+<a href="./#services" style="color: #ffffff; text-decoration: none; padding: 14px 0">Services</a>
+<a href="./#how" style="color: #ffffff; text-decoration: none; padding: 14px 0">How it works</a>
+<a href="./#faq" style="color: #ffffff; text-decoration: none; padding: 14px 0">FAQ</a>
+<a href="field-notes.html" style="color: #ffffff; text-decoration: none; padding: 14px 0">Field notes</a>
+<a href="#top" style="color: #ffffff; text-decoration: none; padding: 14px 0">Inside a chest</a>
+</nav>
+</div>
+<p style="margin: 0; padding-top: 24px; border-top: 1px solid rgba(255,255,255,0.16); font-size: 14px; color: #b4b9bf">Preparation reduces risk and cannot guarantee an outcome. Work that requires a license is done by licensed trades, scheduled by Strongpoint. Not affiliated with or endorsed by the U.S. Navy or the Department of Defense. © 2026. All rights reserved.</p>
 </div>
 </footer>
 
 </div>
+<script>
+// Phone menu: the button opens and closes the list of links.
+(function () {
+  var b = document.getElementById('sp-menubtn'), m = document.getElementById('sp-menu');
+  if (!b || !m) return;
+  function set(open) { m.hidden = !open; b.setAttribute('aria-expanded', open ? 'true' : 'false'); }
+  b.addEventListener('click', function () { set(m.hidden); });
+  m.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('a')) set(false); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !m.hidden) { set(false); b.focus(); } });
+})();
+</script>
 <script>
 (function(){
   var DATA = {"plan": {"n": 1, "name": "Your plan", "grp": "every", "group": "In every chest", "place": "In the lid", "use": "The written plan from your Consult: each person's job, where you meet, who you call and in what order. It rides in the lid so it is the first thing anyone sees.", "yours": "Written at your table with your family, and reprinted whenever something changes."}, "maps": {"n": 2, "name": "Paper maps", "grp": "every", "group": "In every chest", "place": "In the lid", "use": "Austin and your route out of town, with the roads marked by hand. A phone map needs a signal and a charged battery.", "yours": "Marked with your routes and your meeting places."}, "cards": {"n": 3, "name": "Wallet cards", "grp": "every", "group": "In every chest", "place": "In the lid", "use": "A laminated card for each person: their job, the family's numbers and what to do if you are apart. Spare copies live here. The working copies ride in wallets and gloveboxes.", "yours": "One per person, with a simpler card for young children."}, "pouch": {"n": 4, "name": "Document pouch", "grp": "chosen", "group": "Chosen at your Consult", "place": "In the lid", "use": "A waterproof pouch for copies of the papers you would want if you had to leave in a hurry: IDs, insurance, the deed, a list of medications.", "yours": "You fill it and it stays yours. We give you the list of what to copy."}, "inventory": {"n": 5, "name": "Inventory card", "grp": "every", "group": "In every chest", "place": "In the lid", "use": "Every item in the chest with its replace-by date, so nobody has to guess whether the batteries or the first aid supplies are still good.", "yours": "Printed from your own kit list. On the Watch, we check it line by line at each service visit."}, "lantern": {"n": 6, "name": "Lantern", "grp": "every", "group": "In every chest", "place": "In the chest", "use": "Lights a whole room so the family can stay together in one place. Battery powered, so there is no flame and no fumes.", "yours": "How many depends on the rooms you would really use."}, "firstaid": {"n": 7, "name": "First aid kit", "grp": "every", "group": "In every chest", "place": "In the chest", "use": "For the cuts, burns and sprains that happen more often when the house is dark and the routine is off.", "yours": "Sized to the number of people in your house and their ages."}, "trauma": {"n": 8, "name": "Trauma kit", "grp": "chosen", "group": "Chosen at your Consult", "place": "In the chest", "use": "A tourniquet, a pressure bandage and gauze, for serious bleeding when an ambulance is slow to arrive.", "yours": "Only included with a hands-on walk-through for the adults. Gear nobody has practiced with stays out."}, "radio": {"n": 9, "name": "Emergency radio", "grp": "every", "group": "In every chest", "place": "In the chest", "use": "AM, FM and the NOAA weather band, running on batteries or a hand crank. The weather band carries official alerts that an ordinary AM and FM radio cannot tune in.", "yours": "We set it up and show everyone in the house how to use it."}, "filter": {"n": 10, "name": "Water filter", "grp": "chosen", "group": "Chosen at your Consult", "place": "In the chest", "use": "A gravity filter and purification tablets. A backup way to treat water if an outage outlasts what you stored and you have no way to boil.", "yours": "Left out if you already have a way to treat water. Stored water always comes first."}, "sheeting": {"n": 11, "name": "Sheeting and tape", "grp": "chosen", "group": "Chosen at your Consult", "place": "In the chest", "use": "Plastic sheeting and duct tape, to cover a broken window or seal off one room. Both are on the federal emergency kit list.", "yours": "How much depends on the room we pick with you."}, "key": {"n": 12, "name": "Shutoff key", "grp": "chosen", "group": "Chosen at your Consult", "place": "In the chest", "use": "For turning the water off at the meter box when a pipe bursts. Your own shutoff valve comes first. This is the backup.", "yours": "Only included if your meter box needs one. We find and label both shutoffs during the Build."}, "headlamps": {"n": 13, "name": "Headlamps", "grp": "every", "group": "In every chest", "place": "In the tray", "use": "One per person. Your hands stay free for carrying a child, cooking or working a shutoff.", "yours": "Counted and sized for your household, children included."}, "batteries": {"n": 14, "name": "Spare batteries", "grp": "every", "group": "In every chest", "place": "In the tray", "use": "Fresh sets for everything in the chest that takes them, with the date written on the pack.", "yours": "Matched to the exact lights and radio in your chest."}, "bank": {"n": 15, "name": "Power banks", "grp": "chosen", "group": "Chosen at your Consult", "place": "In the tray", "use": "Keeps phones alive for calls, alerts and texting by satellite. Packed with a cable for every phone in the house.", "yours": "Counted from the phones your family relies on."}, "co": {"n": 16, "name": "Carbon monoxide alarms", "grp": "chosen", "group": "Chosen at your Consult", "place": "In the tray", "use": "Battery-powered alarms for the bedrooms and the room you would gather in. Generators and fuel-burning heaters make carbon monoxide, which you cannot see or smell.", "yours": "Added when your plan includes a generator, a gas appliance or a fireplace."}, "whistle": {"n": 17, "name": "Whistles", "grp": "every", "group": "In every chest", "place": "In the tray", "use": "Carries farther than a voice and never needs a battery.", "yours": "One per person."}, "station": {"n": 18, "name": "Battery power", "grp": "staged", "group": "Staged nearby, sized for you", "place": "Staged nearby", "use": "A battery power station to run the essentials: phones, a lamp, a fan, a medical device. It is safe to run indoors.", "yours": "Sized at your Consult from what you need to keep running and for how long. Some homes add a generator, which always stays outside."}, "water": {"n": 19, "name": "Water", "grp": "staged", "group": "Staged nearby, sized for you", "place": "Staged nearby", "use": "Stored drinking water. The federal baseline is one gallon per person per day.", "yours": "How many days is your call at the Consult. We place it where the floor can take the weight."}, "ext": {"n": 20, "name": "Fire extinguishers", "grp": "staged", "group": "Staged nearby, sized for you", "place": "Staged nearby", "use": "An outage brings candles, camp stoves and generators into the house and yard. One extinguisher for the kitchen, one for the garage.", "yours": "We check what you already own before adding any."}, "food": {"n": 21, "name": "Food", "grp": "staged", "group": "Staged nearby, sized for you", "place": "Staged nearby", "use": "Shelf-stable food that needs no cooking, and that your family already eats.", "yours": "Built around your household: allergies, a baby, pets."}, "bucket": {"n": 22, "name": "Sanitation", "grp": "staged", "group": "Staged nearby, sized for you", "place": "Staged nearby", "use": "A bucket toilet, bags and supplies for when the water is off and the toilets will not flush.", "yours": "Sized to the number of people and days in your plan."}, "yours": {"n": 0, "name": "Left open for you", "grp": "chosen", "group": "Left open on purpose", "place": "In the tray", "use": "Formula and diapers, a spare pair of glasses, a child's comfort toy. Some things only your family would know to pack.", "yours": "Every chest has room left open on purpose. We ask about it at your Consult."}};
