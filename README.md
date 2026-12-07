@@ -10,7 +10,6 @@ Static site for Strongpoint Group. No build step: the host serves this folder as
 - `index.html`: the home page.
 - `field-notes.html`: seven short, sourced articles.
 - `chest.html`: the Strongpoint Chest drawing. Hover or tap an item to read what it is for.
-- `strongpoint-chest.pdf`: the printable version of the chest drawing.
 - `strongpoint-sample-plan.pdf`: a three-page excerpt of a fictional family's plan.
 - `strongpoint-watch-sample-78722.pdf`: the sample monthly briefing.
 - `logan-gonzales-3.jpg`: the founder photo.
