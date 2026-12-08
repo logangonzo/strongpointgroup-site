@@ -16,5 +16,5 @@ Static site for Strongpoint Group. No build step: the host serves this folder as
 - `logan-gonzales-3.jpg`: the founder photo.
 - `fonts/`: Unbounded, Space Grotesk, JetBrains Mono and Comic Relief (SIL Open Font License), served from this site.
 - `hero-home-*.jpg`: the home page photograph, at dusk and after dark, in desktop and phone sizes.
-- `strongpoint-share-4.jpg`: the picture shown when the link is texted or shared. `apple-touch-icon.png`: the home-screen icon.
+- `strongpoint-share-5.jpg`: the picture shown when the link is texted or shared. `apple-touch-icon.png`: the home-screen icon.
 - `favicon.svg`, `robots.txt`.
