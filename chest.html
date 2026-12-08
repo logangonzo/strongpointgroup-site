@@ -32,6 +32,13 @@
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
 .sp-menupanel[hidden]{display:none!important}
+#call-bar{display:none}
+@media (max-width:760px){
+#call-bar{display:block;position:fixed;left:0;right:0;bottom:0;z-index:60;background:rgba(10,19,34,.96);border-top:1px solid rgba(255,255,255,.16);padding:10px 20px calc(10px + env(safe-area-inset-bottom));transition:transform .25s ease,visibility .25s}
+#call-bar.off{transform:translateY(110%);visibility:hidden}
+#call-bar a{display:flex;align-items:center;justify-content:center;gap:12px;min-height:50px;background:#c8a45a;color:#0a1322;border-radius:2px;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:13px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;text-decoration:none}
+}
+@media (prefers-reduced-motion: reduce){#call-bar{transition:none}}
 @container (min-width:761px){.sp-menupanel{display:none!important}}
 body{margin:0;background:#0a1322}
 a{color:inherit}
@@ -110,6 +117,7 @@ h2{font-family:Unbounded,"Arial Black",Arial,sans-serif;font-weight:900;text-tra
 @media (prefers-reduced-motion: reduce){.chest-svg .ring,.chest-svg .it .tag{transition:none}}
 
 .sp-chest{font-size:17px}
+#call-bar{display:none!important}
 .sp-chest .keyrow{margin:0 0 14px;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#d9dce0}
 .sp-chest .hint{color:#d9dce0}
 .sp-chest .hint b{color:#c8a45a;font-weight:500}
